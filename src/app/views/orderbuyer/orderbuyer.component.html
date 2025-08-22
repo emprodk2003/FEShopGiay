@@ -1,0 +1,177 @@
+<!-- Container -->
+<div class="container-fixed">
+    <div class="flex flex-wrap items-center lg:items-end justify-between gap-5 pb-7.5">
+        <div class="flex flex-col justify-center gap-2">
+            <h1 class="text-xl font-medium leading-none text-gray-900">
+                {{ "Order Buyer" | translate }}
+            </h1>
+        </div>
+        <div class="flex items-center gap-2.5">
+            <a class="btn btn-success" id="btn-create" (click)="showCreateOrderDialog()">
+                {{ "Order Buyer" | translate }}
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- End of Container -->
+<div class="container-fixed">
+    <div class="grid gap-5 lg:gap-7.5">
+        <div class="card card-grid min-w-full">
+            <p-table #dt [value]="products" [rows]="pageSize" [paginator]="false" [(selection)]="selectedProducts"
+                [rowHover]="true" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex items-center justify-between">
+                        <h5 class="m-0">{{ "Manage Products" | translate }}</h5>
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                            <p-inputicon>
+                                <i class="pi pi-search"></i>
+                            </p-inputicon>
+                            <input pInputText type="text" (input)="searchProduct($event)"
+                                placeholder="{{ 'Search' | translate }}" />
+                        </p-iconfield>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th></th>
+                        <th>{{ "Product Name" | translate }}</th>
+                        <th>{{ "Category Name" | translate }}</th>
+                        <th>{{ "Quantity" | translate }}</th>
+                        <th>{{ "Images" | translate }}</th>
+                        <th>{{ "Price" | translate }}</th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product>
+                    <tr>
+                        <td>
+                            <p-tableCheckbox [value]="product" />
+                        </td>
+                        <td>{{ product.productName }}</td>
+                        <td>{{ product.category.categoryName }}</td>
+                        <td>{{ product.quantity }}</td>
+                        <td><img [src]="'assets/media/images/' + product.image" alt="{{ product.productName }}"
+                            width="100" height="100"
+                          ></td>
+                        <td>{{ product.price | currencyFormat : "VND" : true }}</td>
+                        <td>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+            <div class="flex items-center justify-center">
+                <p-paginator (onPageChange)="pageChange($event)" [first]="1" [rows]="pageSize"
+                    [totalRecords]="totalRecords" [rowsPerPageOptions]="[10, 15, 20]" />
+            </div>
+
+            <form id="edit_product_form" [formGroup]="createOrderBuyerFormGroup" (ngSubmit)="CreateOrderBuyerForm()">
+                <p-dialog [(visible)]="createOrderBuyerDialog" header="{{ 'Create OrderBuyer' | translate }}"
+                    [style]="{ width: '50rem' }" [modal]="true" styleClass="p-fluid">
+                    <ng-template pTemplate="content">
+                        <div class="flex gap-6 mb-4">
+                            <div class="flex-1">
+                                <label class="form-label max-w-32 mb-1">{{
+                                    "Product" | translate
+                                    }}</label>
+                                <select class="select" name="select" formControlName="productName" (change)="checkProductPrice()">
+                                    <option value="">{{ "Select Product" | translate }}</option>
+                                    <option *ngFor="let product of getproduct" [value]="product.id">
+                                        {{ product.productName }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label class="form-label max-w-32 mb-1">{{
+                                "Size" | translate
+                                }}</label>
+                            <select class="select" name="select" formControlName="sizeName" (change)="checkProductQuantity()">
+                                <option value="">{{ "Select Size" | translate }}</option>
+                                <option *ngFor="let size of getSize" [value]="size.id">
+                                    {{ size.sizeName }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="flex-1">
+                            <label class="form-label max-w-32 mb-1">{{
+                                "Color" | translate
+                                }}</label>
+                            <select class="select" name="select" formControlName="colorName" (change)="checkProductQuantity()">
+                                <option value="">{{ "Select Color" | translate }}</option>
+                                <option *ngFor="let color of getColor" [value]="color.id">
+                                    {{ color.colorName }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="flex-1">
+                            <label class="form-label mb-1">{{ "Quantity" | translate }}</label>
+                            <input
+                              type="number"
+                              class="input"
+                              name="quantity"
+                              id="productQuantity"
+                              formControlName="productQuantity"
+                              [readOnly]="true" 
+                              
+                            />
+                            
+                          </div>
+                          <div class="flex-1">
+                            <label class="form-label mb-1">{{ "Product Image" | translate }}</label>
+                            <img
+                            [src]="'assets/media/images/' + createOrderBuyerFormGroup.get('images')?.value"
+                            alt="{{ 'Product Image' | translate }}"
+                            class="product-image"
+                            width="150"
+                            height="150"
+
+                            />
+                          </div>
+                         
+                        <div class="flex gap-6 mb-4">
+                            <div class="flex-1">
+                                <label class="form-label mb-1">{{ "Amount" | translate }}</label>
+                                <input type="number" placeholder="{{ 'Enter amount' | translate }}" class="input"
+                                    name="amount" id="amount" formControlName="amount" min="0" />
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label class="form-label mb-1">{{ "Price" | translate }}</label>
+                            <input
+                              type="number"
+                              class="input"
+                              name="price"
+                              id="price"
+                              formControlName="price"
+                              [readOnly]="true" 
+                              
+                            />
+                            
+                          </div>
+                        <div class="flex gap-6 mb-4">
+                            <div class="flex-1">
+                                <label class="form-label mb-1">{{ "Address" | translate }}</label>
+                                <input type="text" placeholder="{{ 'Enter address' | translate }}" class="input"
+                                    name="address" id="address" formControlName="address" />
+                            </div>
+                        </div>
+
+
+                    </ng-template>
+                    <ng-template pTemplate="footer">
+                        <button type="button" class="btn w-100" (click)="hideCreateOrderBuyerDialog()">
+                            {{ "Close" | translate }}
+                        </button>
+                        <button type="submit" class="btn btn-primary w-100">
+                            {{ "Order Buyer" | translate }}
+                        </button>
+                    </ng-template>
+                </p-dialog>
+            </form>
+
+            <p-confirmdialog [style]="{ width: '450px' }" />
+        </div>
+    </div>
+</div>

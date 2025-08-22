@@ -1,0 +1,16 @@
+<p-toast position="top-right">
+  <ng-template let-message pTemplate="message">
+    <div class="toast-container flex items-start p-4 w-full max-w-xs">
+      <div class="toast-content flex-1">
+        <div class="toast-summary font-bold text-lg mb-1">
+          {{ message.summary | translate }}
+        </div>
+        <div class="toast-detail text-sm">
+          {{ message.detail | translate }}
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+</p-toast>
+<router-outlet></router-outlet>

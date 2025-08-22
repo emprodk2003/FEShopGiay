@@ -1,0 +1,306 @@
+<div class="container-fixed">
+  <div class="grid gap-5 lg:gap-7.5">
+    <div class="card card-grid min-w-full">
+      <div class="card-header py-5 flex-wrap">
+        <h3 class="card-title">Users</h3>
+        <div class="flex gap-6">
+          <div class="relative">
+            <i
+              class="ki-filled ki-magnifier leading-none text-md text-gray-500 absolute top-1/2 left-0 -translate-y-1/2 ml-3"
+            >
+            </i>
+            <input
+              class="input input-sm pl-8"
+              data-datatable-search="#members_table"
+              placeholder="Search Members"
+              type="text"
+            />
+          </div>
+          <label class="switch switch-sm">
+            <input class="order-2" name="check" type="checkbox" value="1" />
+            <span class="switch-label order-1"> Active Users </span>
+          </label>
+        </div>
+      </div>
+      <div class="card-body">
+        <div
+          data-datatable="true"
+          data-datatable-page-size="10"
+          data-datatable-state-save="true"
+          id="datatableUsers"
+        >
+          <div class="scrollable-x-auto">
+            <table
+              class="table table-border"
+              data-datatable-table="true"
+              id="members_table"
+            >
+              <thead>
+                <tr>
+                  <th class="w-[60px] text-center">
+                    <input
+                      class="checkbox checkbox-sm"
+                      data-datatable-check="true"
+                      type="checkbox"
+                    />
+                  </th>
+                  <th class="min-w-[300px]" data-datatable-column="userName">
+                    <span class="sort asc">
+                      <span class="sort-label text-gray-700 font-normal">
+                        Member
+                      </span>
+                      <span class="sort-icon"> </span>
+                    </span>
+                  </th>
+                  <th
+                    class="text-gray-700 font-normal min-w-[220px]"
+                    data-datatable-column="roles"
+                  >
+                    Roles 
+                  </th>
+                  <th
+                    class="min-w-[165px]"
+                    data-datatable-column="lockoutEnabled"
+                  >
+                    <span class="sort">
+                      <span class="sort-label text-gray-700 font-normal">
+                        Status
+                      </span>
+                      <span class="sort-icon"> </span>
+                    </span>
+                  </th>
+                  <th class="w-[60px]"></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div
+            class="card-footer justify-center md:justify-between flex-col md:flex-row gap-5 text-gray-600 text-2sm font-medium"
+          >
+            <div class="flex items-center gap-2 order-2 md:order-1">
+              Show
+              <select
+                class="select select-sm w-16"
+                data-datatable-size="true"
+                name="perpage"
+              ></select>
+              per page
+            </div>
+            <div class="flex items-center gap-4 order-1 md:order-2">
+              <span data-datatable-info="true"> </span>
+              <div class="pagination" data-datatable-pagination="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" data-modal="true" data-modal-keyboard="true" id="modalView">
+  <div class="modal-content max-w-[600px] top-[20%]">
+    <div class="modal-header">
+      <h3 class="modal-title">View detail</h3>
+      <button class="btn btn-xs btn-icon btn-light" data-modal-dismiss="true">
+        <i class="ki-outline ki-cross"> </i>
+      </button>
+    </div>
+    <div class="modal-body grid gap-5">
+      <div>
+        <div class="tabs mb-5" data-tabs="true">
+          <button class="tab active" data-tab-toggle="#tab_userinfo">
+            <i class="ki-outline ki-user-square"> </i>
+            Thông tin người dùng
+          </button>
+          <button class="tab" data-tab-toggle="#tab_roles">
+            <i class="ki-outline ki-badge"> </i>
+            Quyền
+          </button>
+        </div>
+        <div class="" id="tab_userinfo">
+          <div *ngIf="loading">
+            <app-loading
+              [isVisible]="loading"
+              content="Fetching data..."
+            ></app-loading>
+          </div>
+          <form id="view_userinfo_form">
+            <div class="flex items-center lg:flex-nowrap gap-2.5">
+              <label class="form-label max-w-32"> User Name </label>
+              <input class="input" type="text" value="" />
+            </div>
+            <div class="flex items-center lg:flex-nowrap gap-2.5 mt-4">
+              <label class="form-label max-w-32">Email</label>
+              <input class="input" type="email" id="email" value="" />
+            </div>
+            <div class="flex items-center lg:flex-nowrap gap-2.5 mt-4">
+              <label class="form-label max-w-32">Phone</label>
+              <input class="input" type="tel" id="phone" value="" />
+            </div>
+          </form>
+        </div>
+        <div class="hidden" id="tab_roles">
+          <div *ngIf="loading">
+            <app-loading
+              [isVisible]="loading"
+              content="Fetching data..."
+            ></app-loading>
+          </div>
+          <form id="view_userrole_form">
+            <div class="flex flex-col items-start gap-4">
+              <label class="form-label flex items-center gap-2.5">
+                <input
+                  class="checkbox"
+                  name="check"
+                  type="checkbox"
+                  value="Admin"
+                />
+                Admin
+              </label>
+              <label class="form-label flex items-center gap-2.5">
+                <input
+                  checked=""
+                  class="checkbox"
+                  name="check"
+                  type="checkbox"
+                  value="User"
+                />
+                User
+              </label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer justify-end">
+      <div class="flex gap-4">
+        <button class="btn btn-light" data-modal-dismiss="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" data-modal="true" data-modal-keyboard="true" id="modalEdit">
+  <div class="modal-content max-w-[600px] top-[20%]">
+    <form
+      id="edit_userinfo_form"
+      [formGroup]="editForm"
+      (ngSubmit)="editUserForm()"
+    >
+      <div class="modal-header">
+        <h3 class="modal-title">Sửa chi tiết</h3>
+        <button
+          class="btn btn-xs btn-icon btn-light"
+          type="button"
+          data-modal-dismiss="true"
+        >
+          <i class="ki-outline ki-cross"> </i>
+        </button>
+      </div>
+      <div class="modal-body grid gap-5">
+        <div>
+          <div class="tabs mb-5" data-tabs="true">
+            <button class="tab active" data-tab-toggle="#tab_userinfo_edit">
+              <i class="ki-outline ki-user-square"> </i>
+              User Information
+            </button>
+            <button class="tab" data-tab-toggle="#tab_roles_edit">
+              <i class="ki-outline ki-badge"> </i>
+              Roles
+            </button>
+          </div>
+          <div class="" id="tab_userinfo_edit">
+            <div *ngIf="loading">
+              <app-loading
+                [isVisible]="loading"
+                content="Fetching data..."
+              ></app-loading>
+            </div>
+
+            <div class="flex items-center lg:flex-nowrap gap-2.5">
+              <label class="form-label max-w-32"> User Name </label>
+              <input
+                class="input"
+                type="text"
+                value=""
+                id="userName"
+                formControlName="userName"
+              />
+            </div>
+            <div class="flex items-center lg:flex-nowrap gap-2.5 mt-4">
+              <label class="form-label max-w-32">Email</label>
+              <input
+                class="input"
+                type="email"
+                id="email"
+                formControlName="email"
+                value=""
+              />
+            </div>
+            <div class="flex items-center lg:flex-nowrap gap-2.5 mt-4">
+              <label class="form-label max-w-32">Phone</label>
+              <input
+                class="input"
+                type="tel"
+                id="phone"
+                formControlName="phoneNumber"
+                value=""
+              />
+            </div>
+            <div class="flex items-center lg:flex-nowrap gap-2.5 mt-4">
+              <label class="form-label max-w-32">Active</label>
+              <input
+                checked=""
+                class="checkbox"
+                name="check"
+                type="checkbox"
+                value=""
+                formControlName="isActive"
+              />
+            </div>
+          </div>
+          <div class="hidden" id="tab_roles_edit">
+            <div *ngIf="loading">
+              <app-loading
+                [isVisible]="loading"
+                content="Fetching data..."
+              ></app-loading>
+            </div>
+            <div class="flex flex-col items-start gap-4">
+              <label class="form-label flex items-center gap-2.5">
+                <input
+                  class="checkbox"
+                  name="check"
+                  type="checkbox"
+                  value="Admin"
+                  formControlName="isAdmin"
+                />
+                Admin
+              </label>
+              <label class="form-label flex items-center gap-2.5">
+                <input
+                  checked=""
+                  class="checkbox"
+                  name="check"
+                  type="checkbox"
+                  value="User"
+                  formControlName="isUser"
+                />
+                User
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer justify-end">
+        <div class="flex gap-4">
+          <button class="btn btn-light" type="button" data-modal-dismiss="true">
+            Cancel
+          </button>
+          <button class="btn btn-primary" type="submit">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

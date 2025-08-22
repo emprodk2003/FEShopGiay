@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Main style
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Demos */
+@import "./metronic/css/demos/demo1.css";
+
+// Keenicons
+@import "./metronic/vendors/keenicons/duotone/style.css";
+@import "./metronic/vendors/keenicons/filled/style.css";
+@import "./metronic/vendors/keenicons/outline/style.css";
+@import "./metronic/vendors/keenicons/solid/style.css";
+
+// Add primeng styles
+@import "primeicons/primeicons.css";
+@import "primeflex/themes/primeone-light.css";
+@import "primeflex/themes/primeone-dark.css";
+

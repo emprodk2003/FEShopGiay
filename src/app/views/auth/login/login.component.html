@@ -1,0 +1,120 @@
+<div
+  class="flex flex-col gap-10 grow items-center justify-center h-screen w-screen bg-center bg-no-repeat page-bg"
+>
+  <div class="flex items-center justify-center gap-3">
+    <img
+      src="../../../../assets/media/logos/logo_giay.jpg"
+      alt=""
+      class="rounded-lg w-[35px] h-[35px]"
+    />
+    <span class="text-2xl font-medium">Chào mừng đến với Shop Giày của Duy 👋</span>
+  </div>
+  <div class="card max-w-[400px] w-full">
+    <form
+      class="card-body flex flex-col gap-5 p-10"
+      [formGroup]="loginForm"
+      (ngSubmit)="login()"
+    >
+      <div class="text-center mb-2.5">
+        <h3 class="text-lg font-medium text-gray-900 leading-none mb-2.5">
+          Đăng nhập
+        </h3>
+        <div class="flex items-center justify-center font-medium">
+          <span class="text-2sm text-gray-700 me-1.5"> Bạn là người mới? </span>
+          <a class="text-2sm link" routerLink="/auth/register">
+            Tạo tài khoản
+          </a>
+        </div>
+        <!-- <div class="flex items-center gap-2 mt-10">
+          <span class="border-t border-gray-200 w-full"> </span>
+        </div> -->
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="form-label font-normal text-gray-900">
+          Tên người dùng
+        </label>
+        <input
+          class="input"
+          placeholder="Nhập tên người dùng"
+          type="text"
+          id="userName"
+          value=""
+          formControlName="userName"
+        />
+        <div
+          *ngIf="
+            loginForm.get('userName')?.invalid &&
+            loginForm.get('userName')?.touched
+          "
+        >
+          <small *ngIf="loginForm.get('userName')?.errors?.['required']"
+            >Tên người dùng là bắt buộc</small
+          >
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center justify-between gap-1">
+          <label class="form-label font-normal text-gray-900"> Mật khẩu </label>
+          <a class="text-2sm link shrink-0" href=""> Quên mật khẩu? </a>
+        </div>
+        <div class="input" data-toggle-password="true">
+          <input
+            placeholder="***********"
+            type="password"
+            value=""
+            formControlName="password"
+          />
+
+          <button
+            class="btn btn-icon"
+            data-toggle-password-trigger="true"
+            type="button"
+          >
+            <i
+              class="ki-filled ki-eye text-gray-500 toggle-password-active:hidden"
+            >
+            </i>
+            <i
+              class="ki-filled ki-eye-slash text-gray-500 hidden toggle-password-active:block"
+            >
+            </i>
+          </button>
+        </div>
+        <div
+          *ngIf="
+            loginForm.get('password')?.invalid &&
+            loginForm.get('password')?.touched
+          "
+        >
+          <small *ngIf="loginForm.get('password').errors?.['required']"
+            >Mật khẩu là bắt buộc</small
+          >
+          <small *ngIf="loginForm.get('password').errors?.['minlength']"
+            >Mật khẩu tối thiểu 6 ký tự</small
+          >
+        </div>
+      </div>
+      <label class="checkbox-group">
+        <input
+          class="checkbox checkbox-sm cursor-pointer"
+          name="check"
+          type="checkbox"
+          value="1"
+        />
+        <span class="checkbox-label"> Lưu thông tin đăng nhập </span>
+      </label>
+      <button
+        class="btn btn-primary flex justify-center grow"
+        type="submit"
+        [disabled]="loginForm.invalid"
+      >
+        Đăng nhập
+        <img
+          *ngIf="loading"
+          src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="
+        />
+      </button>
+    </form>
+  </div>
+</div>

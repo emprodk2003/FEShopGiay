@@ -1,0 +1,134 @@
+<picture class="pr-4">
+    <source
+        srcset="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_1920,w_1920/5466241_Masthead_DT_2880x1280_6520300edb.jpg"
+        media="(min-width: 960px)" width="3380" height="1280">
+    <source
+        srcset="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_960,w_960/5466241_Masthead_TA_1600x1600_101ffc0791.jpg"
+        media="(min-width: 768px)" width="1600" height="1600">
+    <source
+        srcset="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_768,w_768/5466241_Masthead_MO_750x964_40aaf2cf61.jpg"
+        media="(max-width: 767px)" width="750" height="964"><img
+        src="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_1920,w_1920/5466241_Masthead_DT_2880x1280_6520300edb.jpg"
+        alt="" loading="eager" fetchpriority="high">
+</picture>
+<div class="container-fixed">
+    <!-- begin: works -->
+    <div class="flex flex-col items-stretch gap-5 lg:gap-7.5">
+        <!-- begin: toolbar -->
+        <div class="flex flex-wrap items-center gap-5 justify-between">
+            <h3 class="text-lg text-gray-900 font-semibold">
+                San Pham noi Bat
+            </h3>
+            <div class="btn-tabs" data-tabs="true">
+                <a class="btn btn-icon active" data-tab-toggle="#works_cards" href="#">
+                    <i class="ki-filled ki-category">
+                    </i>
+                </a>
+
+                <a class="btn btn-icon" data-tab-toggle="#works_list" href="#">
+                    <i class="ki-filled ki-row-horizontal">
+                    </i>
+                </a>
+            </div>
+        </div>
+        <!-- end: toolbar -->
+        <!-- begin: cards -->
+        <div id="works_cards" class="" style="">
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-7.5">
+                <div class="card border-0" *ngFor="let item of products">
+                    <img [src]="'assets/media/images/' + item.image" alt="{{ item.productName }}"
+                        class="w-full h-auto rounded-t-xl">
+                    <div class="card-border card-rounded-b flex flex-col gap-2 px-5 py-4.5">
+                        <div class="flex justify-between items-center w-full">
+                            <a class="text-lg font-medium text-gray-900 hover:text-primary">
+                                {{ item.productName }}
+                            </a>
+                            <button class="dropdown-toggle btn btn-sm btn-primary ml-[120px]">
+                                <i class="ki-filled ki-purchase">
+                                </i>
+                                Mua
+                               </button>
+                            <span class="text-2sm font-medium text-gray-900 py-2 ">
+                                Gia {{ item.price }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <style>
+            .offer-bg {
+                background-image: url('/static/metronic/tailwind/dist/assets/media/images/2600x1200/bg-4.png');
+            }
+
+            .dark .offer-bg {
+                background-image: url('/static/metronic/tailwind/dist/assets/media/images/2600x1200/bg-4-dark.png');
+            }
+        </style>
+
+    </div>
+</div>
+<!-- end: cards -->
+<!-- begin: list -->
+<div class="hidden" id="works_list" style="">
+    <div class="flex flex-col gap-5 lg:gap-7.5">
+        <div class="card p-5" *ngFor="let item of products">
+            <div class="flex flex-wrap justify-between items-center gap-7">
+                <div class="flex flex-wrap items-center gap-5">
+                    <img [src]="'assets/media/images/' + item.image" alt="{{ item.productName }}"
+                        class="rounded-md max-h-20 max-w-full shrink-0">
+                    <div class="grid grid-col gap-1">
+                        <a class="text-lg font-semibold text-gray-900 hover:text-primary-active mb-px" href="#">
+                            {{ item.productName }}
+                        </a>
+                        <span class="text-sm font-medium text-gray-600">
+                            {{ item.category.categoryName }}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-5 lg:gap-7.5">
+                    <div class="flex items-center gap-1.5">
+                        <a class="text-2sm font-medium text-gray-700 hover:text-primary-active mb-px" href="#">
+                            Gia {{ item.price }}
+                        </a>
+                    </div>
+                    <div class="flex gap-1 items-center w-20 justify-end">
+                        <i class="ki-filled ki-heart text-base text-gray-500">
+                        </i>
+                        <span class="text-2sm font-medium text-gray-700 py-2">
+                            24
+                        </span>
+                        <span class="text-2sm font-medium text-gray-700">
+                            Likes
+                        </span>
+                    </div>
+                    <div class="flex gap-1 items-center w-28 justify-end">
+                        <i class="ki-filled ki-messages text-base text-gray-500">
+                        </i>
+                        <span class="text-2sm font-medium text-gray-700 py-2">
+                            5
+                        </span>
+                        <span class="text-2sm font-medium text-gray-700">
+                            Comments
+                        </span>
+                    </div>
+                    <button class="btn btn-icon btn-light btn-clear btn-sm">
+                        <i class="ki-filled ki-dots-vertical">
+                        </i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <style>
+            .offer-bg {
+                background-image: url('/static/metronic/tailwind/dist/assets/media/images/2600x1200/bg-4.png');
+            }
+
+            .dark .offer-bg {
+                background-image: url('/static/metronic/tailwind/dist/assets/media/images/2600x1200/bg-4-dark.png');
+            }
+        </style>
+    </div>
+</div>

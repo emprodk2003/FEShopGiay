@@ -1,0 +1,467 @@
+<!-- Container -->
+<div class="container-fixed">
+  <div class="flex flex-wrap items-center lg:items-end justify-between gap-5 pb-7.5">
+    <div class="flex flex-col justify-center gap-2">
+      <h1 class="text-xl font-medium leading-none text-gray-900">
+        {{ "Products" | translate }}
+      </h1>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <a class="btn btn-primary" id="btn-create" (click)="showCreateProductDialog()">
+        {{ "Add Product" | translate }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- End of Container -->
+<div class="container-fixed">
+  <div class="grid gap-5 lg:gap-7.5">
+    <div class="card card-grid min-w-full">
+      <p-table #dt [value]="products" [rows]="pageSize" [paginator]="false" [(selection)]="selectedProducts"
+        [rowHover]="true" dataKey="id">
+        <ng-template pTemplate="caption">
+          <div class="flex items-center justify-between">
+            <h5 class="m-0">{{ "Manage Products" | translate }}</h5>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input pInputText type="text" (input)="searchProduct($event)" placeholder="{{ 'Search' | translate }}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 4rem">
+              <p-tableHeaderCheckbox />
+            </th>
+            <th>{{ "Product Name" | translate }}</th>
+            <th>{{ "Category Name" | translate }}</th>
+            <th>{{ "Quantity" | translate }}</th>
+            <th>{{ "Images" | translate }}</th>
+            <th>{{ "Price" | translate }}</th>
+            <th>{{ "Display" | translate }}</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr>
+            <td>
+              <p-tableCheckbox [value]="product" />
+            </td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.category.categoryName }}</td>
+           
+            <td>{{ product.quantity }}</td>
+            <td><img [src]="'assets/media/images/' + product.image" alt="{{ product.productName }}"
+                 width="100" height="100"
+               ></td>
+
+            <td>{{ product.price | currencyFormat : "VND" : true }}</td>
+            <td>
+              <ng-container *ngIf="product.displayProduct === true; else noTag">
+                <p-tag severity="success" value="{{ 'Yes' | translate }}"></p-tag>
+              </ng-container>
+              <ng-template #noTag>
+                <p-tag severity="info" value="{{ 'No' | translate }}"></p-tag>
+              </ng-template>
+            </td>
+            <td>
+              <div class="menu" data-menu="true">
+                <div class="menu-item" data-menu-item-offset="0, 10px" data-menu-item-placement="bottom-end"
+                  data-menu-item-toggle="dropdown" data-menu-item-trigger="click|lg:click">
+                  <button class="menu-toggle btn btn-sm btn-icon btn-light btn-clear">
+                    <i class="ki-filled ki-dots-vertical"> </i>
+                  </button>
+                  <div class="menu-dropdown menu-default w-full max-w-[175px]" data-menu-dismiss="true">
+                    <div class="menu-item">
+                      <a class="menu-link" (click)="viewProduct(product)">
+                        <span class="menu-icon">
+                          <i class="ki-filled ki-search-list"> </i>
+                        </span>
+                        <span class="menu-title">{{ "View" | translate }}
+                        </span>
+                      </a>
+                    </div>
+                    <div class="menu-item">
+                      <a class="menu-link" (click)="editProduct(product)">
+                        <span class="menu-icon">
+                          <i class="ki-filled ki-pencil"> </i>
+                        </span>
+                        <span class="menu-title">
+                          {{ "Edit" | translate }}
+                        </span>
+                      </a>
+                    </div>
+
+                    <ng-container *ngIf="product.display === true; else noShow">
+                      <div class="menu-item">
+                        <a class="menu-link" (click)="hideProduct(product)">
+                          <span class="menu-icon">
+                            <i class="ki-filled ki-eye"> </i>
+                          </span>
+                          <span class="menu-title">
+                            {{ "Hide Product" | translate }}
+                          </span>
+                        </a>
+                      </div>
+                    </ng-container>
+                    <ng-template #noShow>
+                      <div class="menu-item">
+                        <a class="menu-link" (click)="showProduct(product)">
+                          <span class="menu-icon">
+                            <i class="ki-filled ki-eye"> </i>
+                          </span>
+                          <span class="menu-title">
+                            {{ "Show Product" | translate }}
+                          </span>
+                        </a>
+                      </div>
+                    </ng-template>
+                    <div class="menu-item">
+                      <a class="menu-link" (click)="importSize(product)">
+                        <span class="menu-icon">
+                          <i class="ki-filled ki-file-right"> </i>
+                        </span>
+                        <span class="menu-title">
+                          {{ "Import Size" | translate }}
+                        </span>
+                      </a>
+                    </div>
+                    <div class="menu-item">
+                      <a class="menu-link" (click)="editManagerSize(product)">
+                        <span class="menu-icon">
+                          <i class="ki-filled ki-file-right"> </i>
+                        </span>
+                        <span class="menu-title">
+                          {{ "Size" | translate }}
+                        </span>
+                      </a>
+                    </div>
+                    <div class="menu-item">
+                      <a class="menu-link" (click)="deleteProduct(product.id)">
+                        <span class="menu-icon">
+                          <i class="ki-filled ki-trash"> </i>
+                        </span>
+                        <span class="menu-title">
+                          {{ "Delete" | translate }}
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="flex items-center justify-center">
+        <p-paginator (onPageChange)="pageChange($event)" [first]="1" [rows]="pageSize" [totalRecords]="totalRecords"
+          [rowsPerPageOptions]="[10, 15, 20]" />
+      </div>
+
+      <p-dialog [(visible)]="viewProductDialog" header="{{ 'Product Detail' | translate }}" [style]="{ width: '30rem' }"
+        [modal]="true" styleClass="p-fluid">
+        <ng-template pTemplate="content">
+          <div class="flex">
+            <table class="table align-middle">
+              <tr>
+                <td class="py-2 text-gray-600 font-normal">
+                  {{ "Product Name" | translate }}
+                </td>
+                <td class="py-2 text-gray-800 font-normaltext-sm">
+                  {{ product.productName }}
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2 text-gray-600 font-normal">
+                  {{ "Category Name" | translate }}
+                </td>
+                <td class="py-2 text-gray-800 font-normaltext-sm">
+
+                  {{ product.category.categoryName }}
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2 text-gray-600">
+                  {{ "Image" | translate }}
+                </td>
+                <td class="py-2 text-gray-800"><img [src]="'assets/media/images/' + product.image" alt="{{ product.productName }}"
+                  width="100" height="100"
+                ></td>
+              </tr>
+              <tr>
+                <td class="py-2 text-gray-600">
+                  {{ "Price" | translate }}
+                </td>
+                <td class="py-2 text-gray-800">
+                  {{ product.price | currencyFormat : "VND" : true }}
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2 text-gray-600">
+                  {{ "Quantity" | translate }}
+                </td>
+                <td class="py-2 text-gray-800">{{ product.quantity }}</td>
+              </tr>
+
+
+
+            </table>
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="footer">
+          <p-button pRipple label="{{ 'Close' | translate }}" icon="pi pi-times" [text]="true"
+            (click)="hideViewProductDialog()" />
+        </ng-template>
+      </p-dialog>
+
+      <form id="create_product_form" [formGroup]="createProductFormGroup" (ngSubmit)="createProductForm()" method="post" enctype="multipart/form-data">
+        <p-dialog [(visible)]="createProductDialog" header="{{ 'Add Product' | translate }}"
+          [style]="{ width: '50rem' }" [modal]="true" styleClass="p-fluid">
+          <ng-template pTemplate="content">
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label max-w-32 mb-1">{{
+                  "Product Name" | translate
+                  }}</label>
+                <input type="text" placeholder="{{ 'Enter product name' | translate }}" class="input" id="productName"
+                  formControlName="productName" autocomplete="off" />
+              </div>
+              <div class="flex-1">
+                <label class="form-label max-w-32 mb-1">{{
+                  "Category" | translate
+                  }}</label>
+                <select class="select" name="select" formControlName="productCategory">
+                  <option value="">{{ "Select category" | translate }}</option>
+                  <option *ngFor="let category of getCategory" [value]="category.id">
+                    {{ category.categoryName }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label mb-1">{{ "Price" | translate }}</label>
+                <input type="number" placeholder="{{ 'Enter price' | translate }}" class="input" name="price"
+                  id="productPrice" formControlName="productPrice" autocomplete="off" min="0" />
+              </div>
+            </div>
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label mb-1">{{ "Quantity" | translate }}</label>
+                <input type="number" placeholder="{{ 'Enter price' | translate }}" class="input" name="quantity"
+                  id="productQuantity" formControlName="productQuantity" min="0" />
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label mb-1">{{
+                "Image" | translate
+                }}</label>
+              <input class="file-input" type="file" formControlName="productImage" (change)="onFileChange($event)" />
+            </div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <button type="button" class="btn w-100" (click)="hideCreateProductDialog()">
+              {{ "Close" | translate }}
+            </button>
+            <button type="submit" class="btn btn-primary w-100">Thêm</button>
+          </ng-template>
+        </p-dialog>
+      </form>
+
+      <form id="edit_product_form" [formGroup]="editProductFormGroup" (ngSubmit)="editProductForm()">
+        <p-dialog [(visible)]="editProductDialog" header="{{ 'Edit Product' | translate }}" [style]="{ width: '50rem' }"
+          [modal]="true" styleClass="p-fluid">
+          <ng-template pTemplate="content">
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label max-w-32 mb-1">{{
+                  "Product Name" | translate
+                  }}</label>
+                <input type="text" placeholder="{{ 'Enter product name' | translate }}" class="input" id="productName"
+                  formControlName="productName" autocomplete="off" />
+              </div>
+              <div class="flex-1">
+                <label class="form-label max-w-32 mb-1">{{
+                  "Category" | translate
+                  }}</label>
+                <select class="select" name="select" formControlName="productCategory">
+                  <option value="">{{ "Select category" | translate }}</option>
+                  <option *ngFor="let category of getCategory" [value]="category.id">
+                    {{ category.categoryName }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label mb-1">{{ "Price" | translate }}</label>
+                <input type="number" placeholder="{{ 'Enter price' | translate }}" class="input" name="price"
+                  id="productPrice" formControlName="productPrice" autocomplete="off" min="0" />
+              </div>
+
+            </div>
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label mb-1">{{ "Quantity" | translate }}</label>
+                <input type="number" placeholder="{{ 'Enter price' | translate }}" class="input" name="quantity"
+                  id="productQuantity" formControlName="productQuantity" min="0" />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label mb-1">{{
+                "Image" | translate
+                }}</label>
+              <input class="file-input" type="file" />
+            </div>
+
+
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <button type="button" class="btn w-100" (click)="hideCreateProductDialog()">
+              {{ "Close" | translate }}
+            </button>
+            <button type="submit" class="btn btn-primary w-100">
+              {{ "Update" | translate }}
+            </button>
+          </ng-template>
+        </p-dialog>
+      </form>
+      <!--Size -->
+      <p-dialog [(visible)]="editManagerSizesDialog" header="{{ 'Size' | translate }}" [style]="{ width: '50rem' }"
+        [modal]="true" styleClass="p-fluid">
+        <ng-template pTemplate="content">
+          <p-table #dt [value]="sizes" [rows]="pageSizeSize" [paginator]="false" [(selection)]="selectedSizes"
+            [rowHover]="true" dataKey="id">
+            <ng-template pTemplate="caption">
+              <div class="flex items-center justify-between">
+                <h5 class="m-0">{{ "Manage Size" | translate }}</h5>
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon>
+                    <i class="pi pi-search"></i>
+                  </p-inputicon>
+                  <input pInputText type="text" (input)="searchAccounts($event)"
+                    placeholder="{{ 'Search' | translate }}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 4rem">
+                  <p-tableHeaderCheckbox />
+                </th>
+                <th>{{ "Size" | translate }}</th>
+                <th>{{ "Quantity" | translate}}</th>
+                <th>{{ "Color" | translate}}</th>
+                <th>{{ "Time" | translate }}</th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-size>
+              <tr>
+                <td>
+                  <p-tableCheckbox [value]="size" />
+                </td>
+                <td>{{ size.sizeName }}</td>
+                <td>{{ size.quantity }}</td>
+                <td>{{ size.color.colorName }}</td>
+                <td>{{ size.creationTime | formatDateTime }}</td>
+                <td>
+                  <div class="menu" data-menu="true">
+                    <div class="menu-item" data-menu-item-offset="0, 10px" data-menu-item-placement="bottom-end"
+                      data-menu-item-toggle="dropdown" data-menu-item-trigger="click|lg:click">
+                      <button class="menu-toggle btn btn-sm btn-icon btn-light btn-clear">
+                        <i class="ki-filled ki-dots-vertical"> </i>
+                      </button>
+                      <div class="menu-dropdown menu-default w-full max-w-[175px]" data-menu-dismiss="true">
+                        <div class="menu-item">
+                          <a class="menu-link" (click)="viewProduct(product)">
+                            <span class="menu-icon">
+                              <i class="ki-filled ki-search-list"> </i>
+                            </span>
+                            <span class="menu-title">{{ "Check live" | translate }}
+                            </span>
+                          </a>
+                        </div>
+                        <div class="menu-item">
+                          <a class="menu-link" href="#">
+                            <span class="menu-icon">
+                              <i class="ki-filled ki-trash"> </i>
+                            </span>
+                            <span class="menu-title">
+                              {{ "Delete" | translate }}
+                            </span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <div class="flex items-center justify-center">
+            <p-paginator (onPageChange)="pageSizeChange($event)" [first]="1" [rows]="pageSizeSize"
+              [totalRecords]="totalAccountRecords" />
+          </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <button type="button" class="btn w-100" (click)="hideEditManagerSizesDialog()">
+            {{ "Close" | translate }}
+          </button>
+        </ng-template>
+      </p-dialog>
+
+      <form id="import_size_form" [formGroup]="importSizeFrom" (ngSubmit)="importSizeFormSubmit()">
+        <p-dialog [(visible)]="importSizeDialog" header="{{ 'Import Size' | translate }}" [style]="{ width: '50rem' }"
+          [modal]="true" styleClass="p-fluid">
+          <ng-template pTemplate="content">
+            <div class="flex items-center lg:flex-nowrap gap-2.5">
+              <label class="form-label max-w-32">{{
+                "Size" | translate
+                }}</label>
+              <textarea class="textarea" name="memo" placeholder="Nhap size vao " id="size"
+                formControlName="sizeName"></textarea>
+                
+            </div>
+            <div class="flex gap-6 mb-4">
+            <div class="flex-1">
+              <label class="form-label max-w-32 mb-1">{{
+                "Color" | translate
+                }}</label>
+              <select class="select" name="select" formControlName="sizeColor">
+                <option value="">{{ "Select color" | translate }}</option>
+                <option *ngFor="let colors of getColor " [value]="colors.id">
+                  {{ colors.colorName }}
+                </option>
+              </select>
+            </div>
+          </div>
+            <div class="flex gap-6 mb-4">
+              <div class="flex-1">
+                <label class="form-label mb-1">{{ "Quantity" | translate }}</label>
+                <input type="number" placeholder="{{ 'Enter Quantity' | translate }}" class="input" name="quantity"
+                  id="sizeQuantity" formControlName="sizeQuantity" autocomplete="off" min="0" />
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="footer">
+            <button type="button" class="btn w-100" (click)="hideImportSizeDialog()">
+              {{ "Close" | translate }}
+            </button>
+            <button type="submit" class="btn btn-primary w-100">
+              {{ "Import" | translate }}
+            </button>
+          </ng-template>
+        </p-dialog>
+      </form>
+     
+      <p-confirmdialog [style]="{ width: '450px' }" />
+    </div>
+  </div>
+</div>
